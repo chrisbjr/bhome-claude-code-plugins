@@ -70,6 +70,17 @@ curl -s "https://api.fathom.ai/external/v1/recordings/{recording_id}/transcript"
 
 Each entry has a speaker name, what they said, and a `HH:MM:SS` timestamp.
 
+### Fallback: Inline via List Meetings
+
+If the standalone summary/transcript endpoints return 401 (some API key types don't have access), use the list endpoint with inline flags instead:
+
+```bash
+curl -s "https://api.fathom.ai/external/v1/meetings?include_transcript=true&include_summary=true&created_after=...&created_before=..." \
+  -H "X-Api-Key: $FATHOM_API_KEY_AUTH"
+```
+
+This returns `transcript` and `default_summary` fields directly on each meeting object. Use date filters to narrow results to the target meeting.
+
 ## Workflows
 
 ### Quick Lookup
@@ -77,7 +88,7 @@ Each entry has a speaker name, what they said, and a `HH:MM:SS` timestamp.
 1. List recent meetings (add date filters as appropriate)
 2. Present as a table: title, date, recording_id, participants
 3. User picks a meeting by recording_id
-4. Fetch transcript and/or Fathom summary as needed
+4. Fetch transcript and/or Fathom summary — try standalone endpoints first, fall back to list with `include_transcript=true`/`include_summary=true` if 401
 5. Synthesize a response based on what the user asked — use Claude's own analysis of the transcript when the user wants a fresh summary
 
 ### Transcript Search
