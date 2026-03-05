@@ -1,0 +1,8 @@
+{
+  "name": "fathom",
+  "description": "Fathom meeting intelligence - list meetings, fetch transcripts and summaries",
+  "version": "0.1.0",
+  "author": {
+    "name": "Chris Bautista"
+  }
+}
