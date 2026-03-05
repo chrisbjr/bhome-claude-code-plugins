@@ -1,31 +1,33 @@
-# bhome
+# bhome-claude-code-plugins
 
-Personal Claude Code plugin collection.
+Claude Code plugin collection.
 
 ## Installation
 
-```bash
-curl -fsSL https://raw.githubusercontent.com/chrisbautista/bhome-claude-code-plugins/master/install.sh | bash
+Add the marketplace:
+
+```
+/plugin marketplace add chrisbjr/bhome-claude-code-plugins
 ```
 
-Or manually:
+## Plugins
 
-```bash
-claude plugin install bhome@bhome
+### Fathom
+
+Fathom meeting intelligence - list meetings, fetch transcripts and summaries.
+
 ```
-
-## Usage
-
-Skills are invoked via `/bhome:<skill-name>` in Claude Code.
+/plugin install fathom@bhome
+```
 
 ## Update
 
-```bash
-claude plugin update bhome@bhome
+```
+/plugin marketplace update bhome
 ```
 
 ## Local Development
 
 ```bash
-claude --plugin-dir ./bhome
+claude --plugin-dir ./fathom
 ```

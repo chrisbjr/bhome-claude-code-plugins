@@ -8,16 +8,6 @@
   },
   "plugins": [
     {
-      "name": "bhome",
-      "source": "./bhome",
-      "description": "Personal productivity skills and tools for Claude Code",
-      "version": "0.1.0",
-      "author": {
-        "name": "Chris Bautista"
-      },
-      "category": "productivity"
-    },
-    {
       "name": "fathom",
       "source": "./fathom",
       "description": "Fathom meeting intelligence - list meetings, fetch transcripts and summaries",
