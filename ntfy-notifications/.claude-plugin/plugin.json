@@ -1,0 +1,8 @@
+{
+  "name": "ntfy-notifications",
+  "description": "Push Claude Code session events to a self-hosted ntfy server - get pinged on your phone when a session needs input or finishes",
+  "version": "0.1.0",
+  "author": {
+    "name": "Chris Bautista"
+  }
+}
